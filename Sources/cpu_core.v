@@ -1,4 +1,4 @@
-module top(input M_clk, input reset,input [31:0] instruction_input, input [31:0] data_input, output [31:0] pc_out, output [31:0] Datamem_address, output [31:0] Datamem_data, output MemReadOut, output MemWriteOut);
+module cpu_core(input M_clk, input reset,input [31:0] instruction_input, input [31:0] data_input, output [31:0] pc_out, output [31:0] Datamem_address, output [31:0] Datamem_data, output MemReadOut, output MemWriteOut);
     wire clk;
 
     wire [31:0] pc_in, pc_out;
