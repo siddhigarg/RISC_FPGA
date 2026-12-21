@@ -1,4 +1,4 @@
-module EX_MEM(input clk, input reset ,input [31:0] pc_ex, input [31:0] pc_4_ex, input [31:0] instruction_ex, input pc_branch,
+module EX_MEM(input clk, input reset ,input [31:0] pc_ex, input [31:0] pc_4_ex, input [31:0] instruction_ex, input [31:0] pc_branch,
 
             // 
             input [31:0] ReadData2_ex,

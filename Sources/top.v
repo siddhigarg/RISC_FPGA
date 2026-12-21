@@ -17,13 +17,12 @@ module top(input clk,input reset, output tx_data_UART_OUT);
 
     assign write_en_fifo = (~&Datamem_address) & MemReadOut;
     
-    inst_mem instruction_mem_inst(pc_out, clk, instruction_input);
+    inst_mem instruction_mem_inst(pc_out, instruction_input);
 
     data_mem data_mem_inst(Datamem_address, clk, Datamem_data, data_input, MemReadOut, MemWriteOut);
 
     transmitter transmitter_inst(clk, reset, (~fifo_empty), tx_data, tx_data_UART_OUT, tx_rd_en);
 
     fifo fifo_inst(clk, reset, write_en_fifo, tx_rd_en, data_input, tx_data, fifo_empty);
-
 
     endmodule

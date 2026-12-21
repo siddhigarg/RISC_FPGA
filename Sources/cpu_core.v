@@ -92,6 +92,8 @@ module cpu_core(input M_clk, input reset,input [31:0] instruction_input, input [
 
     // 
     wire stall = stall_hazard || flush_on_not_taken;
+    wire hlt_gated;
+
     //control_mux
     assign RegWrite_gated = stall ? 1'b0 : RegWrite;
     assign MemWrite_gated = stall ? 1'b0 : MemWrite;   
@@ -103,6 +105,7 @@ module cpu_core(input M_clk, input reset,input [31:0] instruction_input, input [
     assign AluOP_gated    = stall ? 2'b0 : AluOP;
     assign hlt_gated      = stall ? 1'b0 : hlt;
 
+    wire [31:0] pc_branch_add_id_ex;
 
     //ID_EX
     wire id_ex_reset = reset||flush_on_not_taken;
@@ -131,6 +134,8 @@ module cpu_core(input M_clk, input reset,input [31:0] instruction_input, input [
     assign ReadData1_fwd_a = (forward_a == 2'b00) ? ReadData1_id_ex : (forward_a == 2'b01) ? AluOut_ex_mem : WriteData;
     assign ReadData2_fwd_b = (forward_b == 2'b00) ? ReadData2_id_ex : (forward_b == 2'b01) ? AluOut_ex_mem : WriteData;
     ALU alu_inst(SrcAOut,SrcBOut,AluControlOut, AluOut, zero, lt, ltu);
+
+    wire [31:0] pc_branch_add_ex_mem;
 
     //EX_MEM
     EX_MEM ex_mem(clk, reset,
