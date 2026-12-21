@@ -1,0 +1,7 @@
+PC : Program Counter , it points to the Instruction to be fetched from the memory.
+pc_in : 32 bit Program Counter's value for next clock
+pc_out : 32 bit Program Counter's Current value
+Instruction : It is 32 bit value that has came from Instruction Memory whose address is pointed by pc_out (inst_addr_out) and refered by (Instruction_input)
+inst_addr_out : It is pc_out sent outside the Processor for memory.
+Instruction_input : It is 32 bit Instruction that has came from Memory to Processor
+
