@@ -21,7 +21,7 @@ module top(input clk,input reset, output tx_data_UART_OUT);
 
     data_mem data_mem_inst(Datamem_address, clk, Datamem_data, data_input, MemReadOut, MemWriteOut);
 
-    transmitter transmitter_inst(clk, reset, (~fifo_empty), data_input, tx_data, tx_rd_en);
+    transmitter transmitter_inst(clk, reset, (~fifo_empty), tx_data, tx_data_UART_OUT, tx_rd_en);
 
     fifo fifo_inst(clk, reset, write_en_fifo, tx_rd_en, data_input, tx_data, fifo_empty);
 

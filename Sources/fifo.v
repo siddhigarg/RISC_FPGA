@@ -1,4 +1,4 @@
-module FIFO(
+module fifo(
     input             clk,
     input             reset,
     input             wr_en,
