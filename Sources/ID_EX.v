@@ -1,4 +1,4 @@
-module ID_EX(input clk, input reset ,input [31:0] pc_id, input [31:0] pc_4_id, input [31:0] instruction_id,input pc_branch,
+module ID_EX(input clk, input reset ,input [31:0] pc_id, input [31:0] pc_4_id, input [31:0] instruction_id,input [31:0] pc_branch,
             input [31:0] ReadData1_id,input [31:0] ReadData2_id,input [31:0] ImmGenOut_id,
 
             //control lines
