@@ -1,4 +1,4 @@
-module cpu_core(input M_clk, input reset,input [31:0] instruction_input, input [31:0] data_input, output [31:0] pc_out, output [31:0] Datamem_address, output [31:0] Datamem_data, output MemReadOut, output MemWriteOut);
+module cpu_core(input M_clk, input reset,input [31:0] instruction_input, input [31:0] data_input, output [31:0] inst_addr_out, output [31:0] Datamem_address, output [31:0] Datamem_data, output MemReadOut, output MemWriteOut);
     wire clk;
 
     wire [31:0] pc_in, pc_out;
@@ -69,6 +69,8 @@ module cpu_core(input M_clk, input reset,input [31:0] instruction_input, input [
     mux_2x1 mux2_pc_NT(pc_temp,correct_next_address, flush_on_not_taken , pc_in);
 
     pc pc_inst(pc_in, clk, reset, PcWrite, pc_out);
+
+    assign inst_addr_out = pc_out;
     assign Instruction = instruction_input;
     //inst_mem imem_inst(pc_out, Instruction);
     adder a1(pc_out,32'd4,pc_next);

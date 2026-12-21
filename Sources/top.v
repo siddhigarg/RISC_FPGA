@@ -1,4 +1,4 @@
-module top(input clk,input reset, output tx_data);
+module top(input clk,input reset, output tx_data_UART_OUT);
 
     wire [31:0] instruction_input;
     wire [31:0] data_input;
@@ -17,7 +17,7 @@ module top(input clk,input reset, output tx_data);
 
     assign write_en_fifo = (~&Datamem_address) & MemReadOut;
     
-    instruction_mem instruction_mem_inst(pc_out, clk, instruction_input);
+    inst_mem instruction_mem_inst(pc_out, clk, instruction_input);
 
     data_mem data_mem_inst(Datamem_address, clk, Datamem_data, data_input, MemReadOut, MemWriteOut);
 
