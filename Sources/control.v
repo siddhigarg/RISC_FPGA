@@ -9,9 +9,9 @@ module control(
     output reg  ALUSrcB,      // 0 = rs2, 1 = immediate  -> ALU input B
     output reg [1:0] ALUSrcA,     // 0 = rs1, 1 = PC, 2 = 0   -> ALU input A
     output reg [1:0]  ALUOp,       // coarse op class, refined by alu_control
-    output reg hlt
-    output reg In;
-    output reg Out;
+    output reg hlt,
+    output reg In,
+    output reg Out
 );
     always @(*) begin
         // ---- safe defaults (also covers illegal/unsupported opcode) ----
@@ -110,7 +110,7 @@ module control(
                 ALUSrcA  = 2'b10;
                 ALUOp     = 2'b00;
             end
-            7'b0000000: begin
+            7'b1111100: begin
                 RegWrite  = 1'b0;
                 MemWrite  = 1'b0;
                 Branch    = 1'b0;
