@@ -59,7 +59,7 @@ module cpu_core(input M_clk, input reset,input [31:0] instruction_input, input [
 
     //Prediction
     wire prediction;
-    Dynamic_Predictor predictor_inst(clk, pc_out, pc_ex_mem, branch_taken, prediction);
+    Dynamic_Predictor predictor_inst(clk, pc_out, pc_ex_mem, branch_taken, Branch_ex_mem, prediction);
 
     //IF
     wire [31:0] pc_temp;
