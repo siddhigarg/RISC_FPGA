@@ -1,4 +1,4 @@
-module top(input clk,input reset);
+module top(input clk,input reset, output tx_data);
 
     wire [31:0] instruction_input;
     wire [31:0] data_input;
@@ -7,11 +7,20 @@ module top(input clk,input reset);
     wire [31:0] Datamem_data;
     wire MemReadOut;
     wire MemWriteOut;
+    wire [31:0] tx_data;
+    wire tx_rd_en;
+    wire fifo_empty;
+
 
     cpu_core cpu_core_inst(clk, reset, instruction_input, data_input, pc_out, Datamem_address, Datamem_data, MemReadOut, MemWriteOut);
     
     instruction_mem instruction_mem_inst(pc_out, clk, instruction_input);
 
     DataMemory data_mem_inst(Datamem_address, clk, Datamem_data, data_input, MemReadOut, MemWriteOut);
+
+    transmitter transmitter_inst(clk, reset, MemReadOut, data_input, tx_data, tx_rd_en);
+
+    fifo fifo_inst(clk, reset, tx_rd_en, data_input, tx_data, fifo_empty);
+
 
     endmodule
